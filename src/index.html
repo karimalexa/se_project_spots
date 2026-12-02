@@ -9,7 +9,6 @@
       content="HTML, CSS, photo sharing, photo app, spots, gallery"
     />
     <meta name="author" content="Karim Wiener" />
-    <link rel="stylesheet" href="./pages/index.css" />
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
     <title>Spots</title>
   </head>
@@ -17,21 +16,34 @@
   <body>
     <div class="page">
       <header class="header">
-        <img src="./images/logo.svg" alt="Spots Logo" class="header__logo" />
+        <img
+          src="<%=require('./images/logo.svg')%>"
+          alt="Spots Logo"
+          class="header__logo"
+        />
       </header>
       <main class="content">
         <section class="profile page__section">
-          <img
-            src="./images/avatar.jpg"
-            alt="Bessie Coleman"
-            class="profile__photo"
-          />
+          <div class="profile__photo-container">
+            <button class="profile__photo-btn">
+              <img
+                src="<%=require('./images/edit-pen.svg')%>"
+                alt=""
+                class="profile__pencil-icon"
+              />
+            </button>
+            <img
+              src="<%=require('./images/avatar.jpg')%>"
+              alt="Bessie Coleman"
+              class="profile__photo"
+            />
+          </div>
           <div class="profile__column">
             <h1 class="profile__name">Bessie Coleman</h1>
             <p class="profile__description">Civil Aviator</p>
             <button type="button" class="profile__edit-button">
               <img
-                src="./images/edit.svg"
+                src="<%=require('./images/edit.svg')%>"
                 alt="Edit profile"
                 class="profile__pencil"
               />Edit Profile
@@ -39,7 +51,7 @@
           </div>
           <button type="button" class="profile__add-button">
             <img
-              src="./images/plus.svg"
+              src="<%=require('./images/plus.svg')%>"
               alt="Add button"
               class="profile__plus"
             />New Post
@@ -153,7 +165,59 @@
         </div>
       </div>
     </div>
-    <script defer src="./scripts/validation.js"></script>
-    <script defer src="./scripts/index.js"></script>
+
+    <div class="modal" id="edit-avatar-modal">
+      <div class="modal__container">
+        <button type="button" class="modal__close-button"></button>
+        <h3 class="modal__title">Edit profile avatar</h3>
+        <form class="modal__form" id="edit-avatar-form" novalidate>
+          <label for="profile-avatar-input" class="modal__label">
+            Profile picture
+            <input
+              id="profile-avatar-input"
+              class="modal__input"
+              name="avatar"
+              type="url"
+              placeholder="Paste the link to an image"
+              required
+            />
+            <span id="profile-avatar-input-error" class="modal__error"></span>
+          </label>
+          <button
+            type="submit"
+            class="modal__submit-button modal__submit-button_type_disabled"
+          >
+            Save
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="delete-modal">
+      <div class="modal__container">
+        <button type="button" class="modal__close-button"></button>
+        <h3 class="modal__title">
+          Are you sure you want to delete this image?
+        </h3>
+        <form
+          class="modal__form modal__form_type_unique"
+          id="delete-form"
+          novalidate
+        >
+          <button
+            type="submit"
+            class="modal__submit-button modal__form_type_delete"
+          >
+            Delete
+          </button>
+          <button
+            type="button"
+            class="modal__cancel-btn modal__form_type_cancel"
+          >
+            Cancel
+          </button>
+        </form>
+      </div>
+    </div>
   </body>
 </html>
