@@ -219,6 +219,8 @@ function handleAvatarSubmit(evt) {
     .editAvatarInfo(avatarInput.value)
     .then((data) => {
       profileAvatar.src = data.avatar;
+      evt.target.reset();
+      disableButton(button, config);
       closeModal(avatarModal);
     })
     .catch(console.error)
@@ -336,22 +338,15 @@ document.addEventListener("keydown", handleEscape);
 
 api
   .getAppInfo()
-  .then(([cards]) => {
-    cards.forEach(function (item) {
-      const cardElement = getCardElement(item);
-      cardsList.append(cardElement);
-    });
-  })
-  .catch((err) => {
-    console.error(err);
-  });
-
-api
-  .getUserInfo()
-  .then((user) => {
+  .then(([cards, user]) => {
     profileAvatar.src = user.avatar;
     profileName.textContent = user.name;
     profileDescription.textContent = user.about;
+
+    cards.forEach((item) => {
+      const cardElement = getCardElement(item);
+      cardsList.append(cardElement);
+    });
   })
   .catch((err) => {
     console.error(err);

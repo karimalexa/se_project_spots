@@ -25,22 +25,23 @@
       <main class="content">
         <section class="profile page__section">
           <div class="profile__photo-container">
-            <button class="profile__photo-btn">
+            <img alt="Profile picture" class="profile__photo" />
+            <button
+              type="button"
+              class="profile__photo-btn"
+              aria-label="Edit Avatar"
+            >
               <img
                 src="<%=require('./images/edit-pen.svg')%>"
                 alt=""
                 class="profile__pencil-icon"
               />
+              <span class="profile__photo-btn-text">Edit Avatar</span>
             </button>
-            <img
-              src="<%=require('./images/avatar.jpg')%>"
-              alt="Bessie Coleman"
-              class="profile__photo"
-            />
           </div>
           <div class="profile__column">
-            <h1 class="profile__name">Bessie Coleman</h1>
-            <p class="profile__description">Civil Aviator</p>
+            <h1 class="profile__name"></h1>
+            <p class="profile__description"></p>
             <button type="button" class="profile__edit-button">
               <img
                 src="<%=require('./images/edit.svg')%>"
