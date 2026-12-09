@@ -8,7 +8,6 @@ Spots is a responsive website that allows users to upload images or photos with 
 
 For the photo gallery, I implemented CSS Grid and media queries to ensure responsive layout across devices. All fonts were defined using @font-face property, and text overflow was managed using ellipsis styling to maintain clean, readable content throughout the site.
 
-The page its now connected to a server, which allow the users keep the changes they do like: adding photos, deleting photos, liking photos, changing the avatar and editing the users name.
 
 **Screenshots**  
 
